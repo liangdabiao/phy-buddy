@@ -1,0 +1,25 @@
+# Godot 物理实验室 gptokeyb mapping
+# App input map: arrows/WASD = menu & params, space = fire/pause,
+# esc = menu, r = restart, h = knowledge card, c = export CSV
+start = esc
+select = esc
+
+up = up
+down = down
+left = left
+right = right
+
+left_analog_up = up
+left_analog_down = down
+left_analog_left = left
+left_analog_right = right
+
+a = space
+b = esc
+x = r
+y = h
+
+deadzone_mode = sloped_scaled_axial
+deadzone = 1000
+deadzone_scale = 6
+deadzone_delay = 16
