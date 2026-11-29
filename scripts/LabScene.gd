@@ -138,10 +138,10 @@ func _build_ui() -> void:
 			param_panels.append(row)
 			param_labels.append(row.get_child(0))
 
-	ui.panel(ui_layer, Rect2(424, 48, 208, 200), UIKit.PANEL, UIKit.LINE)
+	ui.panel(ui_layer, Rect2(424, 48, 208, 248), UIKit.PANEL, UIKit.LINE)
 	ui.label(ui_layer, "读数 · 100px = 1m", Rect2(434, 52, 190, 18), 12, UIKit.MUTED)
-	readout_panel = ui.panel(ui_layer, Rect2(430, 72, 196, 170), UIKit.CODE_BG, Color(0, 0, 0, 0), 6)
-	readout_label = ui.label(readout_panel, "", Rect2(8, 4, 182, 162), 12, UIKit.GREEN, HORIZONTAL_ALIGNMENT_LEFT, false, true)
+	readout_panel = ui.panel(ui_layer, Rect2(430, 72, 196, 218), UIKit.CODE_BG, Color(0, 0, 0, 0), 6)
+	readout_label = ui.label(readout_panel, "", Rect2(8, 4, 182, 210), 12, UIKit.GREEN, HORIZONTAL_ALIGNMENT_LEFT, false, true)
 	readout_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 
 

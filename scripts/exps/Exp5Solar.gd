@@ -104,7 +104,8 @@ func get_readout() -> String:
 	if measured_t > 0.0:
 		lines.append("实测 T = %.2f s" % measured_t)
 	lines.append("----------")
-	lines.append("T²/r³ = %.2e（应恒定）" % (theory * theory / (r0 * r0 * r0)))
+	# T²/r³ = 4π²/GM ≈ 9.9e-7；GDScript 不支持 %.2e，手动换算成 ×10^-7 显示
+	lines.append("T²/r³ = %.2f×10^-7（应恒定）" % (theory * theory / (r0 * r0 * r0) * 1e7))
 	return "\n".join(lines)
 
 

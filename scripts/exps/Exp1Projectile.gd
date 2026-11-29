@@ -5,7 +5,7 @@ extends LabScene
 # 世界节点对应手册 tscn 图：Ground(StaticBody2D) / Target(Area2D) /
 # Ball(RigidBody2D) / Trail(Line2D)。口径 100px = 1m。
 
-const GROUND_Y := 470.0
+const GROUND_Y := 435.0  # 底部 450..480 是提示栏，地面上移避开
 const LAUNCH_POS := Vector2(64, GROUND_Y - 12.0)
 const BALL_R := 10.0
 const TARGET_X := 480.0
@@ -157,7 +157,7 @@ func _draw() -> void:
 	for m in range(1, 5):
 		var x := LAUNCH_POS.x + m * PPM
 		draw_line(Vector2(x, GROUND_Y), Vector2(x, GROUND_Y - 8), UIKit.MUTED, 1.0)
-		draw_string(ui.font(11), Vector2(x - 8, GROUND_Y + 20), "%dm" % m,
+		draw_string(ui.font(11), Vector2(x - 8, GROUND_Y - 12), "%dm" % m,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UIKit.MUTED)
 	# 炮管（随角度参数转动）
 	var rad_angle := deg_to_rad(param_value(0))

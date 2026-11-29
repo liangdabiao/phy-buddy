@@ -6,7 +6,7 @@ extends LabScene
 # 单位说明：引擎力按像素计，F_px = m·a_px，a_px = 100·a_m = 100·k·x_m/m
 # = k·x_px/m，即 F_px = k·x_px——课本的 k 直接可用，无需换算系数。
 
-const ANCHOR_X := 170.0
+const ANCHOR_X := 280.0  # 参数面板(x≤216)与读数面板(x≥424)之间
 const CEIL_Y := 60.0
 const REST_Y := 240.0          # 弹簧原长时方块中心的 y
 const DROP := 100.0            # 释放时的初始拉伸量

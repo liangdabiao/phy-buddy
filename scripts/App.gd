@@ -97,10 +97,7 @@ func _show_menu() -> void:
 	state = "menu"
 	screen_title.text = "选择实验"
 	footer_label.text = "↑↓ 选择 · A/空格 进入实验 · 进入后先看知识卡（任意键关闭）"
-	for child in get_children():
-		if child.has_meta("menu_body"):
-			child.queue_free()
-	menu_panels.clear()
+	_clear_menu()
 	for i in range(MENU_ITEMS.size()):
 		var y := 66 + i * 76
 		var item: Dictionary = MENU_ITEMS[i]
@@ -123,7 +120,15 @@ func _refresh_menu() -> void:
 
 # ----- experiment lifecycle --------------------------------------------------
 
+func _clear_menu() -> void:
+	for child in get_children():
+		if child.has_meta("menu_body"):
+			child.queue_free()
+	menu_panels.clear()
+
+
 func _open_experiment(index: int) -> void:
+	_clear_menu()
 	for child in get_children():
 		if child is LabScene:
 			child.queue_free()
@@ -186,7 +191,8 @@ func _open_card() -> void:
 	rich.text = CardData.to_bbcode(card)
 	rich.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(rich)
-	ui.label(card_layer, "任意键关闭 · 实验中按 H 重开", Rect2(28, 458, 584, 20), 11, UIKit.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	# 提示语借底部栏显示，避免与栏内文字重叠
+	footer_label.text = "任意键关闭知识卡 · 实验中按 H 重开"
 
 
 func _close_card() -> void:

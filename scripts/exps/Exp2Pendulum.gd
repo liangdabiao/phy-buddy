@@ -116,8 +116,8 @@ func _draw() -> void:
 	if absf(bob_angle - PI / 2.0) > 0.02:
 		draw_arc(PIVOT, 60.0, minf(bob_angle, PI / 2.0), maxf(bob_angle, PI / 2.0),
 				24, UIKit.RED, 2.0)
-	# 尺度标尺：1m
-	draw_line(Vector2(430, PIVOT.y), Vector2(430, PIVOT.y + PPM), UIKit.LINE, 1.0)
-	draw_line(Vector2(426, PIVOT.y + PPM), Vector2(434, PIVOT.y + PPM), UIKit.LINE, 1.0)
-	draw_string(ui.font(11), Vector2(438, PIVOT.y + PPM / 2.0 + 4), "1m",
+	# 尺度标尺：1m（x=405，避开右侧读数面板和摆锤最大摆幅）
+	draw_line(Vector2(405, PIVOT.y), Vector2(405, PIVOT.y + PPM), UIKit.LINE, 1.0)
+	draw_line(Vector2(401, PIVOT.y + PPM), Vector2(409, PIVOT.y + PPM), UIKit.LINE, 1.0)
+	draw_string(ui.font(11), Vector2(411, PIVOT.y + PPM / 2.0 + 4), "1m",
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UIKit.MUTED)
